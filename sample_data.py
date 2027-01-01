@@ -1,0 +1,65 @@
+"""Sample data shared by the three apps. Each student is a row (SQL), a node (Neo4j) or a document (MongoDB)."""
+
+STUDENTS = [
+    {"name": "Ana", "program": "Computer Science", "year": 3, "grade": 88},
+    {"name": "Ben", "program": "Computer Science", "year": 2, "grade": 72},
+    {"name": "Carlos", "program": "Computer Science", "year": 4, "grade": 91},
+    {"name": "Daniela", "program": "Computer Science", "year": 1, "grade": 67},
+    {"name": "Ethan", "program": "Computer Science", "year": 3, "grade": 79},
+    {"name": "Fatima", "program": "Computer Science", "year": 2, "grade": 94},
+    {"name": "George", "program": "Computer Science", "year": 4, "grade": 58},
+    {"name": "Hiro", "program": "Computer Science", "year": 1, "grade": 83},
+    {"name": "Isabel", "program": "Computer Science", "year": 3, "grade": 76},
+    {"name": "Jamal", "program": "Computer Science", "year": 2, "grade": 89},
+    {"name": "Chloe", "program": "Mathematics", "year": 4, "grade": 95},
+    {"name": "Diego", "program": "Mathematics", "year": 3, "grade": 81},
+    {"name": "Elena", "program": "Mathematics", "year": 2, "grade": 73},
+    {"name": "Felix", "program": "Mathematics", "year": 1, "grade": 64},
+    {"name": "Grace", "program": "Mathematics", "year": 4, "grade": 98},
+    {"name": "Hassan", "program": "Mathematics", "year": 3, "grade": 70},
+    {"name": "Ivy", "program": "Mathematics", "year": 2, "grade": 86},
+    {"name": "Jorge", "program": "Mathematics", "year": 1, "grade": 55},
+    {"name": "Kai", "program": "Physics", "year": 3, "grade": 77},
+    {"name": "Laura", "program": "Physics", "year": 2, "grade": 90},
+    {"name": "Mateo", "program": "Physics", "year": 4, "grade": 84},
+    {"name": "Nadia", "program": "Physics", "year": 1, "grade": 61},
+    {"name": "Omar", "program": "Physics", "year": 3, "grade": 92},
+    {"name": "Priya", "program": "Physics", "year": 2, "grade": 69},
+    {"name": "Quinn", "program": "Physics", "year": 4, "grade": 80},
+    {"name": "Rosa", "program": "Biology", "year": 1, "grade": 74},
+    {"name": "Sam", "program": "Biology", "year": 2, "grade": 87},
+    {"name": "Tara", "program": "Biology", "year": 3, "grade": 66},
+    {"name": "Uma", "program": "Biology", "year": 4, "grade": 93},
+    {"name": "Victor", "program": "Biology", "year": 2, "grade": 59},
+    {"name": "Wen", "program": "Biology", "year": 3, "grade": 82},
+    {"name": "Ximena", "program": "Biology", "year": 1, "grade": 78},
+    {"name": "Yusuf", "program": "Engineering", "year": 4, "grade": 85},
+    {"name": "Zoe", "program": "Engineering", "year": 3, "grade": 71},
+    {"name": "Aiden", "program": "Engineering", "year": 2, "grade": 96},
+    {"name": "Bianca", "program": "Engineering", "year": 1, "grade": 63},
+    {"name": "Connor", "program": "Engineering", "year": 3, "grade": 88},
+    {"name": "Dalia", "program": "Engineering", "year": 4, "grade": 75},
+    {"name": "Emil", "program": "Engineering", "year": 2, "grade": 57},
+    {"name": "Frida", "program": "Engineering", "year": 1, "grade": 90},
+]
+
+PROGRAMS = sorted({s["program"] for s in STUDENTS})
+
+# Neo4j only: each pair becomes a FRIENDS_WITH relationship.
+# Each program is a group of friends, connected to other programs by a few "bridge" friendships.
+FRIENDSHIPS = [
+    ("Ana", "Ben"), ("Ana", "Carlos"), ("Ben", "Carlos"), ("Carlos", "Fatima"),
+    ("Fatima", "Jamal"), ("Jamal", "Ethan"), ("Ethan", "Isabel"), ("Isabel", "Ana"),
+    ("Daniela", "Hiro"), ("Hiro", "Ben"), ("George", "Ethan"),
+    ("Chloe", "Grace"), ("Grace", "Ivy"), ("Ivy", "Chloe"), ("Diego", "Chloe"),
+    ("Diego", "Hassan"), ("Elena", "Ivy"), ("Felix", "Elena"), ("Jorge", "Felix"),
+    ("Kai", "Laura"), ("Laura", "Omar"), ("Omar", "Kai"), ("Mateo", "Omar"),
+    ("Mateo", "Quinn"), ("Nadia", "Priya"), ("Priya", "Laura"),
+    ("Rosa", "Sam"), ("Sam", "Uma"), ("Uma", "Wen"), ("Wen", "Sam"),
+    ("Tara", "Uma"), ("Victor", "Tara"), ("Ximena", "Rosa"),
+    ("Yusuf", "Aiden"), ("Aiden", "Connor"), ("Connor", "Yusuf"), ("Zoe", "Connor"),
+    ("Dalia", "Yusuf"), ("Bianca", "Zoe"), ("Emil", "Bianca"), ("Frida", "Aiden"),
+    # bridges between programs
+    ("Carlos", "Diego"), ("Jamal", "Aiden"), ("Grace", "Omar"),
+    ("Quinn", "Yusuf"), ("Priya", "Sam"), ("Isabel", "Wen"),
+]

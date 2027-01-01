@@ -1,0 +1,6 @@
+streamlit
+sqlalchemy
+pandas
+neo4j
+pymongo
+truststore

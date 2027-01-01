@@ -1,0 +1,9 @@
+# Your credentials: never share or upload them
+.streamlit/secrets.toml
+
+# Databases created when the app runs
+*.db
+
+# Python
+__pycache__/
+.venv/
