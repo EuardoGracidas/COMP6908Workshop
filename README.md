@@ -1,7 +1,7 @@
 # COMP 6908 - GUI Workshop
 
 Three basic [Streamlit](https://streamlit.io) templates for building a GUI for a database in Python.
-All three do the same steps (show, filter, add, chart), so you can compare them.
+All three do the same steps (show, filter, add, chart), so you can compare them. Only Cypher has a fifth step for finding the shortest path using an integrated BFS algorithm.
 
 | App | Database |
 |---|---|
@@ -20,9 +20,15 @@ pip install -r requirements.txt
 streamlit run sql_app.py        # or cypher_app.py / mongo_app.py
 ```
 
+In case your computer doesn't recognize streamlit as a valid command, you can try to run:
+
+```bash
+python -m streamlit run sql_app.py    # or cypher_app.py / mongo_app.py
+```
+
 ## Credentials (Neo4j and MongoDB only)
 
-Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill in your values:
+Copy `.streamlit/secrets.toml.example` into a new file `.streamlit/secrets.toml` and fill in your values:
 
 - **Neo4j:** create a free instance at <https://console.neo4j.io> and copy the URI, username and
   password from the `.txt` file it downloads.
